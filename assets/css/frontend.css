@@ -17,7 +17,7 @@
 /* ==========================================
    Filter Bar Styles (Elegant Blue Panel)
    ========================================== */
-.monev-filter-bar {
+.monev-kurikulum-filter-bar {
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
@@ -26,7 +26,7 @@
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
 }
 
-.monev-filter-form {
+.monev-kurikulum-filter-form {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -34,14 +34,14 @@
     flex-wrap: wrap;
 }
 
-.monev-filter-fields {
+.monev-kurikulum-filter-fields {
     display: flex;
     gap: 20px;
     flex-grow: 1;
     flex-wrap: wrap;
 }
 
-.monev-filter-group {
+.monev-kurikulum-filter-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -49,7 +49,7 @@
     min-width: 200px;
 }
 
-.monev-filter-group label {
+.monev-kurikulum-filter-group label {
     font-size: 13px;
     font-weight: 600;
     color: #1e3a8a; /* Navy Label */
@@ -57,7 +57,7 @@
     letter-spacing: 0.03em;
 }
 
-.monev-filter-group select {
+.monev-kurikulum-filter-group select {
     width: 100%;
     height: 42px;
     padding: 0 16px;
@@ -70,21 +70,21 @@
     cursor: pointer;
 }
 
-.monev-filter-group select:focus {
+.monev-kurikulum-filter-group select:focus {
     border-color: #2563eb;
     background-color: #ffffff;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     outline: none;
 }
 
-.monev-filter-actions {
+.monev-kurikulum-filter-actions {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
 /* Premium Filter Buttons */
-.monev-btn-filter {
+.monev-kurikulum-btn-filter {
     background: #2563eb;
     color: #ffffff;
     font-size: 14px;
@@ -98,13 +98,13 @@
     transition: all 0.2s ease;
 }
 
-.monev-btn-filter:hover {
+.monev-kurikulum-btn-filter:hover {
     background: #1d4ed8;
     transform: translateY(-1px);
     box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.3);
 }
 
-.monev-btn-reset {
+.monev-kurikulum-btn-reset {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -120,7 +120,7 @@
     transition: all 0.2s ease;
 }
 
-.monev-btn-reset:hover {
+.monev-kurikulum-btn-reset:hover {
     background: #e2e8f0;
     color: #1e293b !important;
 }
@@ -128,14 +128,14 @@
 /* ==========================================
    3-Column Card Grid
    ========================================== */
-.monev-article-grid {
+.monev-kurikulum-article-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 30px;
 }
 
 /* Individual Card Styling */
-.monev-article-card {
+.monev-kurikulum-article-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
@@ -146,14 +146,14 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.monev-article-card:hover {
+.monev-kurikulum-article-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.08), 0 10px 10px -5px rgba(37, 99, 235, 0.04);
     border-color: #cbd5e1;
 }
 
 /* Card Header Image Cover */
-.monev-card-image-wrapper {
+.monev-kurikulum-card-image-wrapper {
     position: relative;
     height: 200px;
     width: 100%;
@@ -161,19 +161,19 @@
     background-color: #f1f5f9;
 }
 
-.monev-card-img {
+.monev-kurikulum-card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
 }
 
-.monev-article-card:hover .monev-card-img {
+.monev-kurikulum-article-card:hover .monev-kurikulum-card-img {
     transform: scale(1.05);
 }
 
 /* Fallback Cover Graphics */
-.monev-card-fallback-cover {
+.monev-kurikulum-card-fallback-cover {
     width: 100%;
     height: 100%;
     background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
@@ -184,7 +184,7 @@
     align-items: center;
 }
 
-.monev-fallback-shapes {
+.monev-kurikulum-fallback-shapes {
     position: absolute;
     top: 0;
     left: 0;
@@ -195,7 +195,7 @@
         radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08) 0%, transparent 35%);
 }
 
-.monev-fallback-pdf-icon {
+.monev-kurikulum-fallback-pdf-icon {
     display: inline-block;
     width: 48px;
     height: 48px;
@@ -207,7 +207,7 @@
     z-index: 2;
 }
 
-.monev-fallback-label {
+.monev-kurikulum-fallback-label {
     color: #ffffff;
     font-size: 13px;
     font-weight: 700;
@@ -221,7 +221,7 @@
 }
 
 /* Card Badges */
-.monev-card-badge-semester {
+.monev-kurikulum-card-badge-semester {
     position: absolute;
     top: 15px;
     right: 15px;
@@ -236,30 +236,30 @@
     z-index: 3;
 }
 
-.monev-card-badge-semester.ganjil {
+.monev-kurikulum-card-badge-semester.ganjil {
     background-color: #1e3a8a;
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.monev-card-badge-semester.genap {
+.monev-kurikulum-card-badge-semester.genap {
     background-color: #10b981;
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.monev-card-badge-semester.lainnya {
+.monev-kurikulum-card-badge-semester.lainnya {
     background-color: #64748b;
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* Card Body */
-.monev-card-body {
+.monev-kurikulum-card-body {
     padding: 22px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
 }
 
-.monev-card-meta {
+.monev-kurikulum-card-meta {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -267,7 +267,7 @@
     flex-wrap: wrap;
 }
 
-.monev-meta-category {
+.monev-kurikulum-meta-category {
     background: #eff6ff;
     color: #2563eb;
     font-size: 11px;
@@ -281,7 +281,7 @@
     max-width: 140px;
 }
 
-.monev-meta-year {
+.monev-kurikulum-meta-year {
     font-size: 12px;
     color: #64748b;
     display: inline-flex;
@@ -289,31 +289,31 @@
     gap: 4px;
 }
 
-.monev-meta-year .dashicons {
+.monev-kurikulum-meta-year .dashicons {
     font-size: 14px;
     width: 14px;
     height: 14px;
     color: #94a3b8;
 }
 
-.monev-card-title {
+.monev-kurikulum-card-title {
     font-size: 18px;
     font-weight: 700;
     line-height: 1.4;
     margin: 0 0 10px 0;
 }
 
-.monev-card-title a {
+.monev-kurikulum-card-title a {
     color: #0f172a;
     text-decoration: none !important;
     transition: color 0.15s;
 }
 
-.monev-card-title a:hover {
+.monev-kurikulum-card-title a:hover {
     color: #2563eb;
 }
 
-.monev-card-excerpt {
+.monev-kurikulum-card-excerpt {
     font-size: 14px;
     line-height: 1.6;
     color: #475569;
@@ -321,7 +321,7 @@
 }
 
 /* Card Footer */
-.monev-card-footer {
+.monev-kurikulum-card-footer {
     border-top: 1px solid #f1f5f9;
     padding: 16px 22px;
     display: flex;
@@ -331,7 +331,7 @@
     background-color: #f8fafc;
 }
 
-.monev-btn-download-pdf {
+.monev-kurikulum-btn-download-pdf {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -348,13 +348,13 @@
     justify-content: center;
 }
 
-.monev-btn-download-pdf:hover {
+.monev-kurikulum-btn-download-pdf:hover {
     background: #1d4ed8;
     box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
     transform: translateY(-1px);
 }
 
-.monev-icon-pdf {
+.monev-kurikulum-icon-pdf {
     display: inline-block;
     width: 14px;
     height: 14px;
@@ -364,7 +364,7 @@
     background-position: center;
 }
 
-.monev-no-file-btn {
+.monev-kurikulum-no-file-btn {
     font-size: 12px;
     font-weight: 500;
     color: #94a3b8;
@@ -376,7 +376,7 @@
     flex-grow: 1;
 }
 
-.monev-btn-read-more {
+.monev-kurikulum-btn-read-more {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -390,13 +390,13 @@
     flex-shrink: 0;
 }
 
-.monev-btn-read-more:hover {
+.monev-kurikulum-btn-read-more:hover {
     background: #1e3a8a;
     color: #ffffff !important;
     border-color: #1e3a8a;
 }
 
-.monev-btn-read-more .dashicons {
+.monev-kurikulum-btn-read-more .dashicons {
     font-size: 18px;
     width: 18px;
     height: 18px;
@@ -404,7 +404,7 @@
 }
 
 /* No data placeholders */
-.monev-no-data {
+.monev-kurikulum-no-data {
     text-align: center;
     padding: 60px 40px;
     background: #ffffff;
@@ -415,24 +415,24 @@
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.monev-no-data p {
+.monev-kurikulum-no-data p {
     margin: 0;
 }
 
 /* Mobile Responsive */
 @media (max-width: 640px) {
-    .monev-filter-bar {
+    .monev-kurikulum-filter-bar {
         padding: 16px;
     }
-    .monev-filter-form {
+    .monev-kurikulum-filter-form {
         flex-direction: column;
         align-items: stretch;
     }
-    .monev-filter-actions {
+    .monev-kurikulum-filter-actions {
         margin-top: 10px;
         justify-content: stretch;
     }
-    .monev-btn-filter, .monev-btn-reset {
+    .monev-kurikulum-btn-filter, .monev-kurikulum-btn-reset {
         flex-grow: 1;
     }
 }

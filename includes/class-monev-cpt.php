@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class Monev_CPT {
+class Monev_Kurikulum_CPT {
 
     public function __construct() {
         add_action( 'init', [ $this, 'register_post_type' ] );
@@ -114,14 +114,14 @@ class Monev_CPT {
             wp_enqueue_media();
 
             wp_enqueue_style(
-                'monev-admin-style',
+                'monev-kurikulum-admin-style',
                 MONEV_KURIKULUM_URL . 'assets/css/admin.css',
                 [],
                 MONEV_KURIKULUM_VERSION
             );
 
             wp_enqueue_script(
-                'monev-admin-js',
+                'monev-kurikulum-admin-js',
                 MONEV_KURIKULUM_URL . 'assets/js/admin.js',
                 [ 'jquery' ],
                 MONEV_KURIKULUM_VERSION,
@@ -137,51 +137,51 @@ class Monev_CPT {
         wp_nonce_field( 'save_monev_kurikulum_action', 'monev_kurikulum_nonce' );
 
         // Load saved values
-        $file_id = get_post_meta( $post->ID, '_monev_pdf_id', true );
-        $file_name = get_post_meta( $post->ID, '_monev_pdf_name', true );
-        $tahun_akademik = get_post_meta( $post->ID, '_monev_tahun_akademik', true );
-        $semester = get_post_meta( $post->ID, '_monev_semester', true );
-        $custom_link = get_post_meta( $post->ID, '_monev_custom_link', true );
+        $file_id = get_post_meta( $post->ID, '_monev_kurikulum_pdf_id', true );
+        $file_name = get_post_meta( $post->ID, '_monev_kurikulum_pdf_name', true );
+        $tahun_akademik = get_post_meta( $post->ID, '_monev_kurikulum_tahun_akademik', true );
+        $semester = get_post_meta( $post->ID, '_monev_kurikulum_semester', true );
+        $custom_link = get_post_meta( $post->ID, '_monev_kurikulum_custom_link', true );
         ?>
-        <div class="monev-meta-box-container monev-kurikulum-meta">
-            <p class="monev-intro">
+        <div class="monev-kurikulum-meta-box-container monev-kurikulum-meta">
+            <p class="monev-kurikulum-intro">
                 <?php _e( 'Tambahkan berkas PDF laporan Monev Kurikulum dan isi detail semester terkait untuk ditampilkan pada kartu artikel.', 'monev-kurikulum' ); ?>
             </p>
 
-            <div class="monev-admin-grid">
+            <div class="monev-kurikulum-admin-grid">
                 <!-- File Upload -->
-                <div class="monev-admin-field">
+                <div class="monev-kurikulum-admin-field">
                     <label for="monev_pdf_id"><strong><?php _e( 'Unggah Laporan PDF:', 'monev-kurikulum' ); ?></strong></label>
-                    <div class="monev-media-uploader-wrapper" style="margin-top: 8px;">
-                        <input type="hidden" name="monev_pdf_id" class="monev-file-id" value="<?php echo esc_attr( $file_id ); ?>">
-                        <input type="hidden" name="monev_pdf_name" class="monev-file-name" value="<?php echo esc_attr( $file_name ); ?>">
+                    <div class="monev-kurikulum-media-uploader-wrapper" style="margin-top: 8px;">
+                        <input type="hidden" name="monev_pdf_id" class="monev-kurikulum-file-id" value="<?php echo esc_attr( $file_id ); ?>">
+                        <input type="hidden" name="monev_pdf_name" class="monev-kurikulum-file-name" value="<?php echo esc_attr( $file_name ); ?>">
                         
-                        <span class="monev-file-badge <?php echo $file_id ? 'has-file' : 'no-file'; ?>">
+                        <span class="monev-kurikulum-file-badge <?php echo $file_id ? 'has-file' : 'no-file'; ?>">
                             <span class="dashicons dashicons-media-document"></span>
-                            <span class="monev-file-badge-text"><?php echo $file_id ? esc_html( $file_name ) : __( 'Tidak ada berkas PDF', 'monev-kurikulum' ); ?></span>
+                            <span class="monev-kurikulum-file-badge-text"><?php echo $file_id ? esc_html( $file_name ) : __( 'Tidak ada berkas PDF', 'monev-kurikulum' ); ?></span>
                         </span>
                         
-                        <button type="button" class="button monev-upload-btn"><?php _e( 'Pilih Berkas PDF', 'monev-kurikulum' ); ?></button>
-                        <button type="button" class="button monev-clear-btn" style="<?php echo $file_id ? '' : 'display:none;'; ?>">&times;</button>
+                        <button type="button" class="button monev-kurikulum-upload-btn"><?php _e( 'Pilih Berkas PDF', 'monev-kurikulum' ); ?></button>
+                        <button type="button" class="button monev-kurikulum-clear-btn" style="<?php echo $file_id ? '' : 'display:none;'; ?>">&times;</button>
                     </div>
                 </div>
 
                 <!-- Custom Link -->
-                <div class="monev-admin-field">
+                <div class="monev-kurikulum-admin-field">
                     <label for="monev_custom_link"><strong><?php _e( 'Tautan Unduhan Alternatif (Opsional):', 'monev-kurikulum' ); ?></strong></label>
                     <p class="description"><?php _e( 'Gunakan jika dokumen disimpan di Google Drive/Dropbox.', 'monev-kurikulum' ); ?></p>
                     <input type="url" name="monev_custom_link" id="monev_custom_link" class="regular-text" style="width: 100%; margin-top: 8px;" placeholder="https://" value="<?php echo esc_url( $custom_link ); ?>">
                 </div>
 
                 <!-- Tahun Akademik -->
-                <div class="monev-admin-field">
+                <div class="monev-kurikulum-admin-field">
                     <label for="monev_tahun_akademik"><strong><?php _e( 'Tahun Akademik:', 'monev-kurikulum' ); ?></strong></label>
                     <p class="description"><?php _e( 'Contoh: 2024/2025', 'monev-kurikulum' ); ?></p>
                     <input type="text" name="monev_tahun_akademik" id="monev_tahun_akademik" class="regular-text" style="width: 100%; margin-top: 8px;" placeholder="e.g. 2024/2025" value="<?php echo esc_attr( $tahun_akademik ); ?>">
                 </div>
 
                 <!-- Semester Select -->
-                <div class="monev-admin-field">
+                <div class="monev-kurikulum-admin-field">
                     <label for="monev_semester"><strong><?php _e( 'Semester:', 'monev-kurikulum' ); ?></strong></label>
                     <p class="description"><?php _e( 'Pilih periode semester laporan.', 'monev-kurikulum' ); ?></p>
                     <select name="monev_semester" id="monev_semester" style="width: 100%; margin-top: 8px; height: 35px; border-radius: 4px; border: 1px solid #cbd5e1;">
@@ -213,19 +213,19 @@ class Monev_CPT {
 
         // Save inputs
         if ( isset( $_POST['monev_pdf_id'] ) ) {
-            update_post_meta( $post_id, '_monev_pdf_id', sanitize_text_field( $_POST['monev_pdf_id'] ) );
+            update_post_meta( $post_id, '_monev_kurikulum_pdf_id', sanitize_text_field( $_POST['monev_pdf_id'] ) );
         }
         if ( isset( $_POST['monev_pdf_name'] ) ) {
-            update_post_meta( $post_id, '_monev_pdf_name', sanitize_text_field( $_POST['monev_pdf_name'] ) );
+            update_post_meta( $post_id, '_monev_kurikulum_pdf_name', sanitize_text_field( $_POST['monev_pdf_name'] ) );
         }
         if ( isset( $_POST['monev_custom_link'] ) ) {
-            update_post_meta( $post_id, '_monev_custom_link', esc_url_raw( $_POST['monev_custom_link'] ) );
+            update_post_meta( $post_id, '_monev_kurikulum_custom_link', esc_url_raw( $_POST['monev_custom_link'] ) );
         }
         if ( isset( $_POST['monev_tahun_akademik'] ) ) {
-            update_post_meta( $post_id, '_monev_tahun_akademik', sanitize_text_field( $_POST['monev_tahun_akademik'] ) );
+            update_post_meta( $post_id, '_monev_kurikulum_tahun_akademik', sanitize_text_field( $_POST['monev_tahun_akademik'] ) );
         }
         if ( isset( $_POST['monev_semester'] ) ) {
-            update_post_meta( $post_id, '_monev_semester', sanitize_text_field( $_POST['monev_semester'] ) );
+            update_post_meta( $post_id, '_monev_kurikulum_semester', sanitize_text_field( $_POST['monev_semester'] ) );
         }
     }
 }

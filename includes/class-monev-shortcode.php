@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class Monev_Shortcode {
+class Monev_Kurikulum_Shortcode {
 
     public function __construct() {
         add_shortcode( 'monev_kurikulum', [ $this, 'render_shortcode' ] );
@@ -19,7 +19,7 @@ class Monev_Shortcode {
     public function render_shortcode( $atts ) {
         // Enqueue frontend assets
         wp_enqueue_style(
-            'monev-frontend-style',
+            'monev-kurikulum-frontend-style',
             MONEV_KURIKULUM_URL . 'assets/css/frontend.css',
             [],
             MONEV_KURIKULUM_VERSION
@@ -53,7 +53,7 @@ class Monev_Shortcode {
         if ( ! empty( $selected_tahun ) ) {
             $args['meta_query'] = [
                 [
-                    'key'     => '_monev_tahun_akademik',
+                    'key'     => '_monev_kurikulum_tahun_akademik',
                     'value'   => $selected_tahun,
                     'compare' => '='
                 ]
@@ -67,7 +67,7 @@ class Monev_Shortcode {
         $tahun_options = $wpdb->get_col("
             SELECT DISTINCT meta_value 
             FROM $wpdb->postmeta 
-            WHERE meta_key = '_monev_tahun_akademik' AND meta_value != ''
+            WHERE meta_key = '_monev_kurikulum_tahun_akademik' AND meta_value != ''
             ORDER BY meta_value DESC
         ");
 
@@ -82,8 +82,8 @@ class Monev_Shortcode {
         <div class="monev-kurikulum-wrapper">
             
             <!-- Elegant Blue Filter Bar -->
-            <div class="monev-filter-bar">
-                <form method="get" class="monev-filter-form">
+            <div class="monev-kurikulum-filter-bar">
+                <form method="get" class="monev-kurikulum-filter-form">
                     <?php
                     // Maintain current page query parameter if exists (important for static page routing)
                     if ( is_page() ) {
@@ -91,9 +91,9 @@ class Monev_Shortcode {
                         echo '<input type="hidden" name="page_id" value="' . esc_attr($post->ID) . '">';
                     }
                     ?>
-                    <div class="monev-filter-fields">
+                    <div class="monev-kurikulum-filter-fields">
                         <!-- Fakultas Dropdown -->
-                        <div class="monev-filter-group">
+                        <div class="monev-kurikulum-filter-group">
                             <label for="monev_fakultas"><?php _e( 'Fakultas / Program Studi', 'monev-kurikulum' ); ?></label>
                             <select name="monev_fakultas" id="monev_fakultas">
                                 <option value=""><?php _e( 'Semua Fakultas/Prodi', 'monev-kurikulum' ); ?></option>
@@ -106,7 +106,7 @@ class Monev_Shortcode {
                         </div>
 
                         <!-- Tahun Akademik Dropdown -->
-                        <div class="monev-filter-group">
+                        <div class="monev-kurikulum-filter-group">
                             <label for="monev_tahun"><?php _e( 'Tahun Akademik', 'monev-kurikulum' ); ?></label>
                             <select name="monev_tahun" id="monev_tahun">
                                 <option value=""><?php _e( 'Semua Tahun Akademik', 'monev-kurikulum' ); ?></option>
@@ -119,10 +119,10 @@ class Monev_Shortcode {
                         </div>
                     </div>
 
-                    <div class="monev-filter-actions">
-                        <button type="submit" class="monev-btn-filter"><?php _e( 'Filter', 'monev-kurikulum' ); ?></button>
+                    <div class="monev-kurikulum-filter-actions">
+                        <button type="submit" class="monev-kurikulum-btn-filter"><?php _e( 'Filter', 'monev-kurikulum' ); ?></button>
                         <?php if ( ! empty( $selected_fakultas ) || ! empty( $selected_tahun ) ) : ?>
-                            <a href="<?php echo esc_url( get_permalink() ); ?>" class="monev-btn-reset"><?php _e( 'Reset', 'monev-kurikulum' ); ?></a>
+                            <a href="<?php echo esc_url( get_permalink() ); ?>" class="monev-kurikulum-btn-reset"><?php _e( 'Reset', 'monev-kurikulum' ); ?></a>
                         <?php endif; ?>
                     </div>
                 </form>
@@ -130,17 +130,17 @@ class Monev_Shortcode {
 
             <!-- 3-Column Article Card Grid -->
             <?php if ( $query->have_posts() ) : ?>
-                <div class="monev-article-grid">
+                <div class="monev-kurikulum-article-grid">
                     <?php 
                     while ( $query->have_posts() ) : 
                         $query->the_post();
                         $post_id = get_the_ID();
                         
                         // Meta fields
-                        $file_id = get_post_meta( $post_id, '_monev_pdf_id', true );
-                        $custom_link = get_post_meta( $post_id, '_monev_custom_link', true );
-                        $tahun_akademik = get_post_meta( $post_id, '_monev_tahun_akademik', true );
-                        $semester = get_post_meta( $post_id, '_monev_semester', true );
+                        $file_id = get_post_meta( $post_id, '_monev_kurikulum_pdf_id', true );
+                        $custom_link = get_post_meta( $post_id, '_monev_kurikulum_custom_link', true );
+                        $tahun_akademik = get_post_meta( $post_id, '_monev_kurikulum_tahun_akademik', true );
+                        $semester = get_post_meta( $post_id, '_monev_kurikulum_semester', true );
 
                         // Get Taxonomy Terms
                         $terms = get_the_terms( $post_id, 'fakultas_kurikulum' );
@@ -168,65 +168,65 @@ class Monev_Shortcode {
                         // Thumbnail
                         $thumb_url = get_the_post_thumbnail_url( $post_id, 'medium_large' );
                         ?>
-                        <article class="monev-article-card">
+                        <article class="monev-kurikulum-article-card">
                             <!-- Card Header Image -->
-                            <div class="monev-card-image-wrapper">
+                            <div class="monev-kurikulum-card-image-wrapper">
                                 <?php if ( ! empty( $thumb_url ) ) : ?>
-                                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" class="monev-card-img">
+                                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" class="monev-kurikulum-card-img">
                                 <?php else : ?>
                                     <!-- Premium Blue Gradient Fallback Graphic -->
-                                    <div class="monev-card-fallback-cover">
-                                        <div class="monev-fallback-shapes"></div>
-                                        <span class="monev-fallback-pdf-icon"></span>
-                                        <span class="monev-fallback-label"><?php _e( 'Monev Kurikulum', 'monev-kurikulum' ); ?></span>
+                                    <div class="monev-kurikulum-card-fallback-cover">
+                                        <div class="monev-kurikulum-fallback-shapes"></div>
+                                        <span class="monev-kurikulum-fallback-pdf-icon"></span>
+                                        <span class="monev-kurikulum-fallback-label"><?php _e( 'Monev Kurikulum', 'monev-kurikulum' ); ?></span>
                                     </div>
                                 <?php endif; ?>
                                 
                                 <!-- Semester Badge -->
                                 <?php if ( ! empty( $semester ) ) : ?>
-                                    <span class="monev-card-badge-semester <?php echo esc_attr( strtolower( $semester ) ); ?>">
+                                    <span class="monev-kurikulum-card-badge-semester <?php echo esc_attr( strtolower( $semester ) ); ?>">
                                         <?php echo esc_html( $semester ); ?>
                                     </span>
                                 <?php endif; ?>
                             </div>
 
                             <!-- Card Body -->
-                            <div class="monev-card-body">
+                            <div class="monev-kurikulum-card-body">
                                 <!-- Categories and Meta tags -->
-                                <div class="monev-card-meta">
+                                <div class="monev-kurikulum-card-meta">
                                     <?php if ( ! empty( $term_names ) ) : ?>
-                                        <span class="monev-meta-category" title="<?php echo esc_attr( implode( ', ', $term_names ) ); ?>">
+                                        <span class="monev-kurikulum-meta-category" title="<?php echo esc_attr( implode( ', ', $term_names ) ); ?>">
                                             <?php echo esc_html( $term_names[0] ); ?>
                                         </span>
                                     <?php endif; ?>
                                     
                                     <?php if ( ! empty( $tahun_akademik ) ) : ?>
-                                        <span class="monev-meta-year">
+                                        <span class="monev-kurikulum-meta-year">
                                             <span class="dashicons dashicons-calendar"></span> TA. <?php echo esc_html( $tahun_akademik ); ?>
                                         </span>
                                     <?php endif; ?>
                                 </div>
 
                                 <!-- Title -->
-                                <h3 class="monev-card-title">
+                                <h3 class="monev-kurikulum-card-title">
                                     <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
                                 </h3>
 
                                 <!-- Description Excerpt -->
-                                <p class="monev-card-excerpt"><?php echo esc_html( $excerpt ); ?></p>
+                                <p class="monev-kurikulum-card-excerpt"><?php echo esc_html( $excerpt ); ?></p>
                             </div>
 
                             <!-- Card Footer -->
-                            <div class="monev-card-footer">
+                            <div class="monev-kurikulum-card-footer">
                                 <?php if ( ! empty( $pdf_link ) ) : ?>
-                                    <a href="<?php echo esc_url( $pdf_link ); ?>" class="monev-btn-download-pdf" target="_blank" rel="noopener noreferrer">
-                                        <span class="monev-icon-pdf"></span> <?php _e( 'Unduh Laporan PDF', 'monev-kurikulum' ); ?>
+                                    <a href="<?php echo esc_url( $pdf_link ); ?>" class="monev-kurikulum-btn-download-pdf" target="_blank" rel="noopener noreferrer">
+                                        <span class="monev-kurikulum-icon-pdf"></span> <?php _e( 'Unduh Laporan PDF', 'monev-kurikulum' ); ?>
                                     </a>
                                 <?php else : ?>
-                                    <span class="monev-no-file-btn"><?php _e( 'Berkas Belum Tersedia', 'monev-kurikulum' ); ?></span>
+                                    <span class="monev-kurikulum-no-file-btn"><?php _e( 'Berkas Belum Tersedia', 'monev-kurikulum' ); ?></span>
                                 <?php endif; ?>
                                 
-                                <a href="<?php the_permalink(); ?>" class="monev-btn-read-more" title="<?php _e( 'Baca Selengkapnya', 'monev-kurikulum' ); ?>">
+                                <a href="<?php the_permalink(); ?>" class="monev-kurikulum-btn-read-more" title="<?php _e( 'Baca Selengkapnya', 'monev-kurikulum' ); ?>">
                                     <span class="dashicons dashicons-arrow-right-alt"></span>
                                 </a>
                             </div>
@@ -234,7 +234,7 @@ class Monev_Shortcode {
                     <?php endwhile; ?>
                 </div>
             <?php else : ?>
-                <div class="monev-no-data">
+                <div class="monev-kurikulum-no-data">
                     <span class="dashicons dashicons-warning" style="font-size: 32px; width: 32px; height: 32px; color: #94a3b8; margin-bottom: 12px;"></span>
                     <p><?php _e( 'Tidak ada laporan Monev Kurikulum yang ditemukan cocok dengan kriteria filter.', 'monev-kurikulum' ); ?></p>
                 </div>
